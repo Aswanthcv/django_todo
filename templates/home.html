@@ -1,0 +1,42 @@
+{% extends 'index.html' %}
+
+{% block content %}
+    <div class="container">
+
+        <h1>📝 Todo App</h1>
+        <p class="subtitle">Manage your daily tasks easily</p>
+        
+        <form action="{% url 'home_url' %}" class="task-form" method="POST">
+            {% csrf_token %}
+            <!-- <input
+                type="text"
+                name="name"
+                placeholder="Enter a new task..."
+                required
+            >    -->
+            {{ form.as_p }}
+
+
+            <button type="submit">
+                Add
+            </button>
+        </form>
+
+        <div class="task-list">
+
+            {% for item in get_task %}
+            <div class="task-card">
+                
+                <span>{{item.name}}</span>
+                <span>{{item.is_complete}}</span>
+
+                <div class="actions">
+                    <a href="{% url 'update_task' item.id%}" class="edit-btn">Edit</a>
+                    <a href="{% url 'delete_task' item.id %}" class="delete-btn">Delete</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+{% endblock %}

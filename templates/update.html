@@ -1,0 +1,35 @@
+{% extends 'index.html' %}
+
+{% block content %}
+
+    <div class="container update-container">
+
+        <h1>✏️ Update Task</h1>
+
+        <p class="subtitle">
+            Edit your task and save the changes
+        </p>
+
+        <form class="update-form" method="POST">
+            {% csrf_token %}
+            <!-- <input
+                type="text"
+                name="name"
+                value="{{get_task.name}}"
+                required
+            > -->
+            {{form.as_p}}
+
+            <button type="submit">
+                Update Task
+            </button>
+
+        </form>
+
+        <a href="{% url 'home_url' %}" class="back-btn">
+            ← Back to Home
+        </a>
+
+    </div>
+
+{% endblock %}
